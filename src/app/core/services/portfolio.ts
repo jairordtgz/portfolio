@@ -99,16 +99,19 @@ export class PortfolioService {
         imageUrl: 'assets/images/projects/arquitectura-agentic-os.png',
         category: 'Escritorio',
       },
+      {
+        name: 'Reto i3Route - Hackathon UPS',
+        githubUrl: 'https://github.com/jairordtgz/ups-hackathon-desarrollo-11d-gang.git',
+        technologies: 'Java, Springboot, MySQL, React, TypeScript',
+        objective: 'Proyecto FullStack para el procesamiento batch de transacciones propuesto por i3Route para el Hackathon de Desarrollo de la Universidad Politécnica Salesiana',
+        imageUrl: 'assets/images/projects/diag-arq-hackathon-ups.png',
+        category: 'Web',
+      },
     ];
   }
 
   getEducation(): Education[] {
     return [
-      {
-        institution: 'Unidad Educativa Claire Bucaram de Aivas',
-        degree: 'Educación General Básica',
-        period: '2013 - 2019'
-      },
       {
         institution: 'Unidad Educativa Bilingüe Liceo Albonor',
         degree: 'Bachillerato Técnico en Informática',
