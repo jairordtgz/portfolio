@@ -28,14 +28,6 @@ export class PortfolioService {
   getProjects(): Project[] {
     return [
       {
-        name: 'Mini Juegos basados en Estructuras de Datos',
-        githubUrl: 'https://github.com/jairordtgz/data-structures-PAO-2-2024.git',
-        technologies: 'Netbeans, VS Code, Java',
-        objective: 'Aplicar los conocimientos en Estructuras de Datos tales como pilas, backtracing y Dijkstra.',
-        imageUrl: 'assets/images/projects/proyectoestd.png',
-        category: 'Escritorio',
-      },
-      {
         name: 'PredictNote',
         githubUrl: 'https://github.com/leno-mpm/Proyecto-Estad-stica.git',
         technologies: 'RStudio, Android Studio, R, Java',
