@@ -2,7 +2,7 @@
   <h2 class="section-title">Logros / Certificados</h2>
 
   <div class="testimonials-grid">
-    @for (item of achievements; track item.title) {
+    @for (item of paginatedAchievements(); track item.title) {
       <article class="testimonial-card">
 
         @if (item.imageUrl) {
@@ -21,4 +21,31 @@
       </article>
     }
   </div>
+
+  @if (totalPages() > 1) {
+    <div class="pagination">
+      <button
+        class="page-btn"
+        [disabled]="currentPage() === 0"
+        (click)="goToPage(currentPage() - 1)"
+        aria-label="Página anterior"
+      >‹</button>
+
+      @for (page of pages(); track page) {
+        <button
+          class="page-btn"
+          [class.active]="currentPage() === page"
+          [attr.aria-current]="currentPage() === page ? 'page' : null"
+          (click)="goToPage(page)"
+        >{{ page + 1 }}</button>
+      }
+
+      <button
+        class="page-btn"
+        [disabled]="currentPage() === totalPages() - 1"
+        (click)="goToPage(currentPage() + 1)"
+        aria-label="Página siguiente"
+      >›</button>
+    </div>
+  }
 </section>

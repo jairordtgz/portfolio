@@ -99,6 +99,14 @@ export class PortfolioService {
         imageUrl: 'assets/images/projects/diag-arq-hackathon-ups.png',
         category: 'Web',
       },
+      {
+        name: 'Rooti: Hackaton Nasa Space Apps Challenge',
+        githubUrl: 'https://github.com/AngelPila/rooti.git',
+        technologies: 'JavaScript, Python',
+        objective: 'Herramienta que le indica al agricultor qué plantar, en qué meses y en qué cantidad de terreno, para que el suelo se conserve y la cosecha se mantenga en un clima cambiante. Proyecto de Segundo Lugar en Guayaquil',
+        imageUrl: 'assets/images/projects/rooti.png',
+        category: 'Web',
+      },
     ];
   }
 
@@ -157,6 +165,12 @@ export class PortfolioService {
         description: 'Participé en el hackaton mundial con sede en ESPOL para dar solución al track: From EarthData to Action: Cloud Computing with Earth Observation Data for Predicting Cleaner, Safer Skies. Junto a mi equipo (GrupAP+) desarrollamos una web/red social para predecir y postear sobre la calidad del aire en tiempo real. Ganamos el primer lugar!!',
         imageUrl: 'assets/images/achievements/nsac.jpg',
         imageAlt: 'Nasa Space Apps Challenge Guayaquil 2025'
+      },
+      {
+        title: 'NASA Space Apps Challenge — Noviembre 2026',
+        description: 'Participé en el hackaton mundial con sede en Guayaquil para dar solución al track: Field Shift: Adapting Farms with NASA Data. De vuelta con GrupAP, desarrollamos una web/red social que le indica al agricultor qué plantar, en qué meses y en qué cantidad de terreno, para que el suelo se conserve y la cosecha se mantenga en un clima cambiante. Quedamos en segundo lugar!!',
+        imageUrl: 'assets/images/achievements/nsac2026.jpg',
+        imageAlt: 'Nasa Space Apps Challenge Guayaquil 2026'
       },
     ];
   }
