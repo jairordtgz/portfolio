@@ -10,18 +10,24 @@ export class PortfolioService {
 
   getSkills(): Skill[] {
     return [
-      { id: 'html',   name: 'HTML',       icon: 'assets/images/skills/html.png',   description: 'Conocimiento para estructurar sitios web.' },
-      { id: 'css',    name: 'CSS',        icon: 'assets/images/skills/css.png',    description: 'Conocimiento para diseñar sitios web.' },
-      { id: 'java',   name: 'Java',       icon: 'assets/images/skills/java.png',   description: 'Lenguaje para POO y Estructuras de Datos.' },
-      { id: 'js',     name: 'JavaScript', icon: 'assets/images/skills/js.png',     description: 'Lenguaje para manipulación del DOM en páginas web.' },
-      { id: 'github', name: 'GitHub',     icon: 'assets/images/skills/github.png', description: 'Control de versiones y colaboración. Utilizado en todos los proyectos.' },
-      { id: 'vscode', name: 'VS Code',    icon: 'assets/images/skills/vscode.png', description: 'Entorno usado en proyectos y aprendizaje de nuevos lenguajes.' },
-      { id: 'react',  name: 'React',      icon: 'assets/images/skills/react.png',  description: 'Librería para la creación de páginas web y aplicaciones móviles.' },
-      { id: 'python', name: 'Python',     icon: 'assets/images/skills/python.png', description: 'Lógica de programación aprendida usando Python.' },
-      { id: 'mysql',  name: 'MySQL',      icon: 'assets/images/skills/mysql.png',  description: 'Base de datos relacional.' },
-      { id: 'r',      name: 'RStudio',    icon: 'assets/images/skills/rstudio.png',description: 'Entorno de desarrollo para Estadística.' },
-      { id: 'figma',  name: 'Figma',      icon: 'assets/images/skills/figma.png',  description: 'Herramienta para prototipado de alta fidelidad.' },
-      { id: 'django', name: 'Django',     icon: 'assets/images/skills/django.svg', description: 'Framework de Desarrollo Web y Móvil para Backend.' },
+      { id: 'html', name: 'HTML', icon: 'assets/images/skills/html.png', description: 'Conocimiento para estructurar sitios web.', category: 'Frontend' },
+      { id: 'css', name: 'CSS', icon: 'assets/images/skills/css.png', description: 'Conocimiento para diseñar sitios web.', category: 'Frontend' },
+      { id: 'react', name: 'React', icon: 'assets/images/skills/react.png', description: 'Librería para la creación de páginas web y aplicaciones móviles.', category: 'Frontend' },
+      { id: 'angular', name: 'Angular', icon: 'assets/images/skills/angular.png', description: 'Framework para crear aplicaciones web.', category: 'Frontend' },
+      { id: 'java', name: 'Java', icon: 'assets/images/skills/java.png', description: 'Lenguaje para POO y Estructuras de Datos.', category: 'Backend' },
+      { id: 'js', name: 'JavaScript', icon: 'assets/images/skills/js.png', description: 'Lenguaje para manipulación del DOM en páginas web.', category: 'Backend' },
+      { id: 'python', name: 'Python', icon: 'assets/images/skills/python.png', description: 'Lógica de programación aprendida usando Python.', category: 'Backend' },
+      { id: 'django', name: 'Django', icon: 'assets/images/skills/django.svg', description: 'Framework de Desarrollo Web y Móvil para Backend.', category: 'Backend' },
+      { id: 'csharp', name: 'C#', icon: 'assets/images/skills/csharp.png', description: 'Lenguaje de programación orientado a objetos.', category: 'Backend' },
+      { id: 'dotnet', name: '.NET', icon: 'assets/images/skills/dotnet.png', description: 'Plataforma para desarrollar aplicaciones y servicios.', category: 'Backend' },
+      { id: 'typescript', name: 'TypeScript', icon: 'assets/images/skills/typescript.png', description: 'Lenguaje tipado basado en JavaScript.', category: 'Backend' },
+      { id: 'mysql', name: 'MySQL', icon: 'assets/images/skills/mysql.png', description: 'Base de datos relacional.', category: 'Bases de datos' },
+      { id: 'postgresql', name: 'PostgreSQL', icon: 'assets/images/skills/postgresql.png', description: 'Sistema de gestión de bases de datos relacional.', category: 'Bases de datos' },
+      { id: 'supabase', name: 'Supabase', icon: 'assets/images/skills/supabase.png', description: 'Plataforma backend con base de datos PostgreSQL.', category: 'Bases de datos' },
+      { id: 'github', name: 'GitHub', icon: 'assets/images/skills/github.png', description: 'Control de versiones y colaboración. Utilizado en todos los proyectos.', category: 'Herramientas' },
+      { id: 'figma', name: 'Figma', icon: 'assets/images/skills/figma.png', description: 'Herramienta para prototipado de alta fidelidad.', category: 'Herramientas' },
+      { id: 'r', name: 'RStudio', icon: 'assets/images/skills/rstudio.png', description: 'Entorno de desarrollo para Estadística.', category: 'Herramientas' },
+      { id: 'vscode', name: 'VS Code', icon: 'assets/images/skills/vscode.png', description: 'Entorno usado en proyectos y aprendizaje de nuevos lenguajes.', category: 'Herramientas' },
     ];
   }
 

@@ -1,9 +1,25 @@
 <section id="habilidades" class="cv-section">
   <h2 class="section-title">Habilidades Técnicas</h2>
 
-  <div class="padre">
-    @for (skill of skills; track skill.id) {
-      <app-skill-card [skill]="skill" />
+  <div class="skill-category-selector" role="group" aria-label="Categorías de habilidades">
+    @for (category of categories; track category) {
+      <button
+        type="button"
+        class="skill-category-button"
+        [class.active]="selectedCategory === category"
+        [attr.aria-pressed]="selectedCategory === category"
+        (click)="selectCategory(category)"
+      >
+        {{ category }}
+      </button>
     }
   </div>
+
+  <section class="skill-group" aria-live="polite">
+    <div class="padre">
+      @for (skill of selectedSkills; track skill.id) {
+        <app-skill-card [skill]="skill" />
+      }
+    </div>
+  </section>
 </section>
