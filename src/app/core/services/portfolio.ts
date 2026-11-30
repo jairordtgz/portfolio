@@ -18,6 +18,7 @@ export class PortfolioService {
       { id: 'js', name: 'JavaScript', icon: 'assets/images/skills/js.png', description: 'Lenguaje para manipulación del DOM en páginas web.', category: 'Backend' },
       { id: 'python', name: 'Python', icon: 'assets/images/skills/python.png', description: 'Lógica de programación aprendida usando Python.', category: 'Backend' },
       { id: 'django', name: 'Django', icon: 'assets/images/skills/django.svg', description: 'Framework de Desarrollo Web y Móvil para Backend.', category: 'Backend' },
+      { id: 'springboot', name: 'Spring Boot', icon: 'assets/images/skills/springboot.png', description: 'Framework de Java para crear aplicaciones y servicios backend.', category: 'Backend' },
       { id: 'csharp', name: 'C#', icon: 'assets/images/skills/csharp.png', description: 'Lenguaje de programación orientado a objetos.', category: 'Backend' },
       { id: 'dotnet', name: '.NET', icon: 'assets/images/skills/dotnet.png', description: 'Plataforma para desarrollar aplicaciones y servicios.', category: 'Backend' },
       { id: 'typescript', name: 'TypeScript', icon: 'assets/images/skills/typescript.png', description: 'Lenguaje tipado basado en JavaScript.', category: 'Backend' },
