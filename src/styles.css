@@ -342,7 +342,7 @@ img { max-width: 100%; }
    ═══════════════════════════════════════════════════════════ */
 
 .band {
-  padding: clamp(64px, 10vw, 120px) var(--gutter);
+  padding: clamp(45px, 7vw, 84px) var(--gutter);
   scroll-margin-top: var(--nav-height);
 }
 
