@@ -1,15 +1,14 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { SkillCardComponent } from './skill-card/skill-card';
 import { PortfolioService } from '../../core/services/portfolio';
 import { Skill, SkillCategory } from '../../core/models/skill';
+import { RevealDirective } from '../../core/directives/reveal';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [CommonModule, SkillCardComponent],
-  templateUrl: './skills.html',
-  styleUrl: './skills.css'
+  imports: [SkillCardComponent, RevealDirective],
+  templateUrl: './skills.html'
 })
 export class SkillsComponent {
   private portfolioService = inject(PortfolioService);

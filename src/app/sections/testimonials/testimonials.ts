@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RevealDirective } from '../../core/directives/reveal';
 import { PortfolioService } from '../../core/services/portfolio';
 import { Testimonial } from '../../core/models/testimonial';
 
 @Component({
   selector: 'app-testimonials',
   standalone: true,
-  imports: [CommonModule],
+  imports: [RevealDirective],
   templateUrl: './testimonials.html'
 })
 export class TestimonialsComponent {

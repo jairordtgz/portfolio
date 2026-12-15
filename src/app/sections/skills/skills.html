@@ -1,25 +1,29 @@
-<section id="habilidades" class="cv-section">
-  <h2 class="section-title">Habilidades Técnicas</h2>
-
-  <div class="skill-category-selector" role="group" aria-label="Categorías de habilidades">
-    @for (category of categories; track category) {
-      <button
-        type="button"
-        class="skill-category-button"
-        [class.active]="selectedCategory === category"
-        [attr.aria-pressed]="selectedCategory === category"
-        (click)="selectCategory(category)"
-      >
-        {{ category }}
-      </button>
-    }
-  </div>
-
-  <section class="skill-group" aria-live="polite">
-    <div class="padre">
-      @for (skill of selectedSkills; track skill.id) {
-        <app-skill-card [skill]="skill" />
-      }
+<section id="habilidades" class="band band-tan">
+  <div class="band-inner">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Habilidades Técnicas</h2>
     </div>
-  </section>
+
+    <div class="skills-body">
+      <div class="pill-group" role="group" aria-label="Categorías de habilidades" appReveal="150">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            class="pill"
+            [class.active]="selectedCategory === category"
+            [attr.aria-pressed]="selectedCategory === category"
+            (click)="selectCategory(category)"
+          >
+            {{ category }}
+          </button>
+        }
+      </div>
+
+      <div class="padre" aria-live="polite">
+        @for (skill of selectedSkills; track skill.id; let i = $index) {
+          <app-skill-card [skill]="skill" [appReveal]="i * 70" />
+        }
+      </div>
+    </div>
+  </div>
 </section>

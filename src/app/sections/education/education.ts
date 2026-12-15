@@ -1,12 +1,12 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { PortfolioService } from '../../core/services/portfolio';
 import { Education } from '../../core/models/education';
+import { RevealDirective } from '../../core/directives/reveal';
 
 @Component({
   selector: 'app-education',
   standalone: true,
-  imports: [CommonModule],
+  imports: [RevealDirective],
   templateUrl: './education.html'
 })
 export class EducationComponent {

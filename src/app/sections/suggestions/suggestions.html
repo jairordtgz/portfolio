@@ -1,77 +1,89 @@
-<section id="form_contacto" class="cv-section">
-  <h2 class="section-title">Formulario de contacto</h2>
-  <p class="contact-subtitle">¿Tienes alguna propuesta o quieres ponerte en contacto? Escríbeme.</p>
-
-  <!-- Mensaje de éxito -->
-  @if (sendSuccess) {
-    <div class="alert alert-success">
-      ✅ ¡Mensaje enviado! Te responderé pronto.
+<section id="form_contacto" class="band band-tan">
+  <div class="band-inner">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Formulario de contacto</h2>
     </div>
-  }
 
-  <!-- Mensaje de error -->
-  @if (sendError) {
-    <div class="alert alert-error">
-      ❌ Hubo un error al enviar. Intenta de nuevo o escríbeme directamente.
-    </div>
-  }
+    <div class="form-panel" appReveal="150">
+      <p class="contact-subtitle">¿Tienes alguna propuesta o quieres ponerte en contacto? Escríbeme.</p>
 
-  <form class="cv-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-
-    <div class="form-group">
-      <label for="nombre">Nombre</label>
-      <input
-        type="text"
-        id="nombre"
-        formControlName="nombre"
-        placeholder="Tu nombre completo"
-        [class.input-error]="nombreInvalid"
-      />
-      @if (nombreInvalid) {
-        <small class="error-msg">El nombre es obligatorio.</small>
+      <!-- Mensaje de éxito -->
+      @if (sendSuccess) {
+        <div class="alert alert-success" role="status">
+          ✅ ¡Mensaje enviado! Te responderé pronto.
+        </div>
       }
-    </div>
 
-    <div class="form-group">
-      <label for="email">Correo electrónico</label>
-      <input
-        type="email"
-        id="email"
-        formControlName="email"
-        placeholder="tu@correo.com"
-        [class.input-error]="emailInvalid"
-      />
-      @if (emailInvalid) {
-        <small class="error-msg">Ingresa un correo válido.</small>
+      <!-- Mensaje de error -->
+      @if (sendError) {
+        <div class="alert alert-error" role="alert">
+          ❌ Hubo un error al enviar. Intenta de nuevo o escríbeme directamente.
+        </div>
       }
+
+      <form class="cv-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label for="nombre">Nombre</label>
+          <input
+            type="text"
+            id="nombre"
+            formControlName="nombre"
+            placeholder="Tu nombre completo"
+            autocomplete="name"
+            [class.input-error]="nombreInvalid"
+            [attr.aria-invalid]="nombreInvalid"
+          />
+          @if (nombreInvalid) {
+            <small class="error-msg">El nombre es obligatorio.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            placeholder="tu@correo.com"
+            autocomplete="email"
+            [class.input-error]="emailInvalid"
+            [attr.aria-invalid]="emailInvalid"
+          />
+          @if (emailInvalid) {
+            <small class="error-msg">Ingresa un correo válido.</small>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="mensaje">Mensaje</label>
+          <textarea
+            id="mensaje"
+            formControlName="mensaje"
+            rows="5"
+            placeholder="¿En qué puedo ayudarte?"
+            [class.input-error]="mensajeInvalid"
+            [attr.aria-invalid]="mensajeInvalid"
+          ></textarea>
+          <input
+            type="text"
+            name="honeypot"
+            [(ngModel)]="honeypot"
+            [ngModelOptions]="{standalone: true}"
+            style="display:none"
+            tabindex="-1"
+            autocomplete="off"
+          />
+          @if (mensajeInvalid) {
+            <small class="error-msg">El mensaje debe tener al menos 10 caracteres.</small>
+          }
+        </div>
+
+        <button type="submit" class="btn-submit" [disabled]="sending || isCoolingDown">
+          {{ isCoolingDown ? 'Espera ' + cooldownRemaining + 's...' : sending ? 'Enviando...' : 'Enviar mensaje' }}
+        </button>
+
+      </form>
     </div>
-
-    <div class="form-group">
-      <label for="mensaje">Mensaje</label>
-      <textarea
-        id="mensaje"
-        formControlName="mensaje"
-        rows="5"
-        placeholder="¿En qué puedo ayudarte?"
-        [class.input-error]="mensajeInvalid"
-      ></textarea>
-      <input 
-        type="text" 
-        name="honeypot" 
-        [(ngModel)]="honeypot" 
-        [ngModelOptions]="{standalone: true}"
-        style="display:none" 
-        tabindex="-1" 
-        autocomplete="off"
-      />
-      @if (mensajeInvalid) {
-        <small class="error-msg">El mensaje debe tener al menos 10 caracteres.</small>
-      }
-    </div>
-
-    <button type="submit" class="btn-submit" [disabled]="sending || isCoolingDown">
-      {{ isCoolingDown ? 'Espera ' + cooldownRemaining + 's...' : sending ? 'Enviando...' : 'Enviar mensaje' }}
-    </button>
-
-  </form>
+  </div>
 </section>
