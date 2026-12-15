@@ -1,16 +1,20 @@
-<section id="testimonios" class="cv-section">
-  <h2 class="section-title">Referencias</h2>
+<section id="testimonios" class="band band-dark">
+  <div class="band-inner band-inner--wide">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Referencias</h2>
+    </div>
 
-  <div class="testimonials-grid">
-    @for (t of testimonials; track t.authorName) {
-      <article class="testimonial-card">
-        <blockquote>"{{ t.quote }}"</blockquote>
-        <div class="testimonial-author">
-          <p class="author-name">{{ t.authorName }}</p>
-          <p class="author-role">{{ t.authorRole }}</p>
-          <p class="author-company">{{ t.authorCompany }}</p>
-        </div>
-      </article>
-    }
+    <div class="quotes-grid">
+      @for (t of testimonials; track t.authorName; let i = $index) {
+        <article class="quote" [appReveal]="i * 160">
+          <blockquote>"{{ t.quote }}"</blockquote>
+          <div class="quote-author">
+            <p class="author-name">{{ t.authorName }}</p>
+            <p class="author-role">{{ t.authorRole }}</p>
+            <p class="author-company">{{ t.authorCompany }}</p>
+          </div>
+        </article>
+      }
+    </div>
   </div>
 </section>

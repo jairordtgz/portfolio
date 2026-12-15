@@ -1,7 +1,13 @@
 <div
   class="skill-card-wrapper"
   [class.flipped]="isFlipped"
+  role="button"
+  tabindex="0"
+  [attr.aria-pressed]="isFlipped"
+  [attr.aria-label]="skill.name + ': ver descripción'"
   (click)="toggle()"
+  (keydown.enter)="toggle()"
+  (keydown.space)="toggle(); $event.preventDefault()"
 >
   <div class="card-inner">
     <div class="card-front">

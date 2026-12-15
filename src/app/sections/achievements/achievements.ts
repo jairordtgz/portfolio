@@ -1,14 +1,13 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RevealDirective } from '../../core/directives/reveal';
 import { PortfolioService } from '../../core/services/portfolio';
 import { Achievement } from '../../core/models/achievement';
 
 @Component({
   selector: 'app-achievements',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './achievements.html',
-  styleUrls: ['./achievements.css']
+  imports: [RevealDirective],
+  templateUrl: './achievements.html'
 })
 export class AchievementsComponent {
   private portfolioService = inject(PortfolioService);

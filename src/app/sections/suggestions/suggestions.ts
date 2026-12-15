@@ -2,12 +2,12 @@ import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators, FormsModule } from '@angular/forms';
 import emailjs from '@emailjs/browser';
 import { environment } from '../../../environments/environment';
+import { RevealDirective } from '../../core/directives/reveal';
 @Component({
   selector: 'app-suggestions',
   standalone: true,
-  imports: [ReactiveFormsModule, FormsModule],
-  templateUrl: './suggestions.html',
-  styleUrls: ['./suggestions.css']
+  imports: [ReactiveFormsModule, FormsModule, RevealDirective],
+  templateUrl: './suggestions.html'
 })
 export class SuggestionsComponent {
   honeypot = '';

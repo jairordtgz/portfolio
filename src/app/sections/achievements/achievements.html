@@ -1,51 +1,56 @@
-<section id="logros" class="cv-section">
-  <h2 class="section-title">Logros / Certificados</h2>
+<section id="logros" class="band band-tan">
+  <div class="band-inner band-inner--wide">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Logros / Certificados</h2>
+    </div>
 
-  <div class="testimonials-grid">
-    @for (item of paginatedAchievements(); track item.title) {
-      <article class="testimonial-card">
+    <div class="achievements-grid">
+      @for (item of paginatedAchievements(); track item.title; let i = $index) {
+        <article class="achievement-card" [appReveal]="i * 120">
 
-        @if (item.imageUrl) {
-          <div class="media-wrapper center-img">
-            <img [src]="item.imageUrl" [alt]="item.imageAlt" />
+          @if (item.imageUrl) {
+            <div class="achievement-media">
+              <img [src]="item.imageUrl" [alt]="item.imageAlt" loading="lazy" />
+            </div>
+          }
+
+          <div class="achievement-body">
+            <h3 class="achievement-title">{{ item.title }}</h3>
+            <p class="achievement-text">{{ item.description }}</p>
           </div>
+
+        </article>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <div class="pagination">
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage() === 0"
+          (click)="goToPage(currentPage() - 1)"
+          aria-label="Página anterior"
+        >‹</button>
+
+        @for (page of pages(); track page) {
+          <button
+            type="button"
+            class="page-btn"
+            [class.active]="currentPage() === page"
+            [attr.aria-current]="currentPage() === page ? 'page' : null"
+            (click)="goToPage(page)"
+          >{{ page + 1 }}</button>
         }
 
-        <div class="testimonial-author">
-          <h3 class="author-name">{{ item.title }}</h3>
-          <p class="author-role" style="text-align: justify;">
-            {{ item.description }}
-          </p>
-        </div>
-
-      </article>
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage() === totalPages() - 1"
+          (click)="goToPage(currentPage() + 1)"
+          aria-label="Página siguiente"
+        >›</button>
+      </div>
     }
   </div>
-
-  @if (totalPages() > 1) {
-    <div class="pagination">
-      <button
-        class="page-btn"
-        [disabled]="currentPage() === 0"
-        (click)="goToPage(currentPage() - 1)"
-        aria-label="Página anterior"
-      >‹</button>
-
-      @for (page of pages(); track page) {
-        <button
-          class="page-btn"
-          [class.active]="currentPage() === page"
-          [attr.aria-current]="currentPage() === page ? 'page' : null"
-          (click)="goToPage(page)"
-        >{{ page + 1 }}</button>
-      }
-
-      <button
-        class="page-btn"
-        [disabled]="currentPage() === totalPages() - 1"
-        (click)="goToPage(currentPage() + 1)"
-        aria-label="Página siguiente"
-      >›</button>
-    </div>
-  }
 </section>

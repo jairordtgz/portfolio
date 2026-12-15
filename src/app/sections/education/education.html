@@ -1,11 +1,17 @@
-<section id="educacion" class="cv-section">
-  <h2 class="section-title">Educación</h2>
-
-  @for (item of education; track item.institution) {
-    <div class="education-item">
-      <h3>{{ item.institution }}</h3>
-      <p class="education-institution">{{ item.degree }}</p>
-      <p class="education-period">{{ item.period }}</p>
+<section id="educacion" class="band band-cream">
+  <div class="band-inner">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Educación</h2>
     </div>
-  }
+
+    <ol class="timeline" appReveal>
+      @for (item of education; track item.institution; let i = $index) {
+        <li class="timeline-item" [appReveal]="200 + i * 180">
+          <h3>{{ item.institution }}</h3>
+          <p class="education-institution">{{ item.degree }}</p>
+          <p class="education-period">{{ item.period }}</p>
+        </li>
+      }
+    </ol>
+  </div>
 </section>

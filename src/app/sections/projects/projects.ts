@@ -1,14 +1,13 @@
 import { Component, inject, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { RevealDirective } from '../../core/directives/reveal';
 import { PortfolioService } from '../../core/services/portfolio';
 import { Project } from '../../core/models/project';
 
 @Component({
   selector: 'app-projects',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: './projects.html',
-  styleUrls: ['./projects.css']
+  imports: [RevealDirective],
+  templateUrl: './projects.html'
 })
 export class ProjectsComponent {
   private portfolioService = inject(PortfolioService);
