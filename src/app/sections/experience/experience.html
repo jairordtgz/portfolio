@@ -1,0 +1,23 @@
+<section id="experiencia" class="band band-tan">
+  <div class="band-inner">
+    <div class="section-head" appReveal>
+      <h2 class="section-title">Experiencia</h2>
+    </div>
+
+    <ol class="timeline" appReveal>
+      @for (item of experience; track item.company + item.period; let i = $index) {
+        <li class="timeline-item" [appReveal]="200 + i * 180">
+          <h3>{{ item.role }}</h3>
+          <p class="education-institution">{{ item.company }} · {{ item.contract }}</p>
+          <p class="education-period">{{ item.period }} · {{ item.duration }}</p>
+          <p class="education-period">{{ item.location }} · {{ item.modality }}</p>
+          <ul class="experience-list">
+            @for (point of item.highlights; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ol>
+  </div>
+</section>

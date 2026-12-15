@@ -17,6 +17,7 @@ export class NavbarComponent {
   navLinks = [
     { id: 'resumen',     label: 'Sobre mí' },
     { id: 'educacion',   label: 'Educación' },
+    { id: 'experiencia',  label: 'Experiencia' },
     { id: 'habilidades', label: 'Habilidades' },
     { id: 'proyectos',   label: 'Proyectos' },
     { id: 'contacto',    label: 'Contacto' },

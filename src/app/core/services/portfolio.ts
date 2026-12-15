@@ -4,6 +4,7 @@ import { Project } from '../models/project';
 import { Education } from '../models/education';
 import { Testimonial } from '../models/testimonial';
 import { Achievement } from '../models/achievement';
+import { Experience } from '../models/experience';
 
 @Injectable({ providedIn: 'root' })
 export class PortfolioService {
@@ -132,13 +133,32 @@ export class PortfolioService {
     ];
   }
 
+  getExperience(): Experience[] {
+    return [
+      {
+        role: 'Pasante de Desarrollo Backend',
+        company: 'Hangaroa S.A.',
+        contract: 'Contrato de prácticas',
+        period: 'feb. de 2026 - abr. de 2026',
+        duration: '3 meses',
+        location: 'Guayaquil, Guayas, Ecuador',
+        modality: 'En remoto',
+        highlights: [
+          'Contribuí al desarrollo de una API REST con Django/Django Rest Framework para plataforma web administrativa y app móvil de sistema de brandeo de vehículos.',
+          'Trabajé en una arquitectura modular con desarrollo de endpoints, modelado de datos con ORM, autenticación por token, permisos por roles, validaciones de negocio y gestión de flujos como usuarios, campañas, vehículos, catálogos, solicitudes, recorridos, pagos, reportes y notificaciones.',
+          'Integré Celery, Redis y Firebase para correos y notificaciones push.',
+        ],
+      },
+    ];
+  }
+
   getTestimonials(): Testimonial[] {
     return [
       {
-        quote: 'Trabajar con Jairo fue una experiencia sumamente enriquecedora. Siempre demostró compromiso, iniciativa y una gran capacidad de adaptación a los cambios del proyecto.',
-        authorName: 'Milena Pazmiño Montes',
-        authorRole: 'Estudiante de Ingeniería en Computación',
-        authorCompany: 'ESPOL'
+        quote: 'Fueron un grupo excelente, destacó la responsabilidad, la predisposición y el tema técnico. Lo mejor es que preguntaban y eso es lo más importante: investigar y aprender.',
+        authorName: 'Juan Carrillo',
+        authorRole: 'Jefe de operaciones',
+        authorCompany: 'Hangaroa SA'
       },
       {
         quote: 'Jairo aportó una visión estratégica al equipo de desarrollo, y su habilidad para resolver problemas complejos fue clave en el éxito del producto final.',

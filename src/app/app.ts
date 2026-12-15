@@ -4,6 +4,7 @@ import { NavbarComponent } from './layout/navbar/navbar';
 import { FooterComponent } from './layout/footer/footer';
 import { AboutComponent } from './sections/about/about';
 import { EducationComponent } from './sections/education/education';
+import { ExperienceComponent } from './sections/experience/experience';
 import { SkillsComponent } from './sections/skills/skills';
 import { ProjectsComponent } from './sections/projects/projects';
 import { ContactComponent } from './sections/contact/contact';
@@ -20,6 +21,7 @@ import { SuggestionsComponent } from './sections/suggestions/suggestions';
     FooterComponent,
     AboutComponent,
     EducationComponent,
+    ExperienceComponent,
     SkillsComponent,
     ProjectsComponent,
     ContactComponent,
